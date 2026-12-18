@@ -11,6 +11,10 @@ on:
       tag:
         description: "Release tag (new or existing), e.g. v1.2.0"
         required: true
+      verify_only:
+        description: "Test installer without publishing a release"
+        type: boolean
+        default: true
       include_arm64:
         description: "Also build ARM64 (only after it has been tested on ARM64 hardware)"
         type: boolean
@@ -134,6 +138,53 @@ jobs:
           CERT_PASSWORD: ${{ secrets.SIGNING_CERT_PASSWORD }}
         run: ./scripts/sign.ps1 -Pfx "${{ steps.cert.outputs.pfx }}" -Password $env:CERT_PASSWORD -Path "artifacts/installer/*.exe" -Verify
 
+      - name: Install and launch the actual installer (x64)
+        if: matrix.arch == 'x64'
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
+          $ErrorActionPreference = "Stop"
+          $diagnostics = Join-Path $PWD "artifacts/startup-diagnostics"
+          New-Item -ItemType Directory -Force $diagnostics | Out-Null
+          $installed = Join-Path $env:LOCALAPPDATA "Programs\NotchFlow"
+          $setup = Get-Item "artifacts/installer/NotchFlow-$env:VERSION-setup-x64.exe"
+          $since = Get-Date
+          $process = $null
+          try {
+            $installLog = Join-Path $diagnostics "install.log"
+            $install = Start-Process -FilePath $setup.FullName -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER /LOG=`"$installLog`"" -Wait -PassThru
+            if ($install.ExitCode -ne 0) { throw "Installer failed: $($install.ExitCode)" }
+            $exe = Join-Path $installed "NotchFlow.exe"
+            if (-not (Test-Path $exe)) { throw "Installed executable is missing" }
+            Get-ChildItem $installed -Recurse -File | Select-Object FullName,Length | Out-File (Join-Path $diagnostics "installed-files.txt")
+            $process = Start-Process -FilePath $exe -ArgumentList "--settings" -WorkingDirectory $installed -PassThru
+            $deadline = (Get-Date).AddSeconds(60)
+            do {
+              Start-Sleep -Seconds 2
+              $process.Refresh()
+              if ($process.HasExited) { throw "Installed app exited during startup: $($process.ExitCode)" }
+              if ($process.MainWindowHandle -ne 0) { break }
+            } while ((Get-Date) -lt $deadline)
+            if ($process.MainWindowHandle -eq 0) { throw "Installed app has no visible main window after 60 seconds" }
+            Start-Sleep -Seconds 15
+            $process.Refresh()
+            if ($process.HasExited) { throw "Installed app exited after startup: $($process.ExitCode)" }
+            Write-Host "Installed application opened a window and remained running."
+          } finally {
+            Get-WinEvent -FilterHashtable @{LogName="Application"; StartTime=$since} -ErrorAction SilentlyContinue | Where-Object { $_.Message -match "NotchFlow" } | Format-List TimeCreated,Id,Message | Out-File (Join-Path $diagnostics "windows-events.txt")
+            $logs = Join-Path $env:LOCALAPPDATA "NotchFlow\logs"
+            if (Test-Path $logs) { Copy-Item $logs (Join-Path $diagnostics "app-logs") -Recurse -Force }
+            if ($process -and -not $process.HasExited) { Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue }
+          }
+
+      - name: Upload startup diagnostics
+        if: always() && matrix.arch == 'x64'
+        uses: actions/upload-artifact@v4
+        with:
+          name: startup-diagnostics
+          path: artifacts/startup-diagnostics
+          if-no-files-found: ignore
+
       - name: Record signing status
         shell: pwsh
         run: '"${{ matrix.arch }}=${{ steps.cert.outputs.signed }}" | Out-File artifacts/installer/signing-${{ matrix.arch }}.txt'
@@ -149,6 +200,7 @@ jobs:
           path: artifacts/installer/*
 
   publish:
+    if: github.event_name != 'workflow_dispatch' || !inputs.verify_only
     needs: [meta, build]
     runs-on: ubuntu-latest
     environment: release
