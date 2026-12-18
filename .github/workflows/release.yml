@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Existing tag to (re)build, e.g. v1.2.0"
+        description: "Release tag (new or existing), e.g. v1.2.0"
         required: true
       include_arm64:
         description: "Also build ARM64 (only after it has been tested on ARM64 hardware)"
@@ -32,13 +32,18 @@ jobs:
       version: ${{ steps.v.outputs.version }}
       prerelease: ${{ steps.v.outputs.prerelease }}
       matrix: ${{ steps.v.outputs.matrix }}
+      source: ${{ steps.v.outputs.source }}
     steps:
       - id: v
         shell: bash
+        env:
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ github.sha }}
         run: |
-          tag="${{ github.event.inputs.tag || github.ref_name }}"
+          tag="$RELEASE_TAG"
           version="${tag#v}"
-          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+          if [[ "$tag" != v* ]] || ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
             echo "Tag '$tag' is not semantic version vX.Y.Z[-pre]" >&2; exit 1
           fi
           prerelease=false; [[ "$version" == *-* ]] && prerelease=true
@@ -47,6 +52,12 @@ jobs:
           else
             matrix='["x64"]'
           fi
+          if source=$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha 2>/dev/null); then
+            echo "Using existing tag commit $source"
+          else
+            source="$SOURCE_SHA"
+          fi
+          echo "source=$source" >> "$GITHUB_OUTPUT"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "prerelease=$prerelease" >> "$GITHUB_OUTPUT"
@@ -66,7 +77,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ needs.meta.outputs.tag }}
+          ref: ${{ needs.meta.outputs.source }}
       - uses: actions/setup-dotnet@v4
         with:
           global-json-file: global.json
@@ -146,7 +157,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ needs.meta.outputs.tag }}
+          ref: ${{ needs.meta.outputs.source }}
       - uses: actions/download-artifact@v4
         with:
           pattern: installer-*
@@ -177,4 +188,4 @@ jobs:
           [[ "${{ needs.meta.outputs.prerelease }}" == "true" ]] && flags="--prerelease"
           gh release create "${{ needs.meta.outputs.tag }}" dist/* \
             --title "NotchFlow ${{ needs.meta.outputs.version }}" \
-            --notes-file notes.md --generate-notes $flags
+            --target "${{ needs.meta.outputs.source }}" --notes-file notes.md --generate-notes $flags
