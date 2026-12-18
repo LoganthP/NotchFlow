@@ -10,6 +10,18 @@
 #ifndef AppVersion
   #define AppVersion "0.0.0-dev"
 #endif
+; Windows PE VersionInfoVersion only accepts numeric components (a.b.c.d), not SemVer suffixes.
+; Strip any prerelease (-...) or build (+...) metadata while keeping AppVersion for display and filename.
+#define DashPos Pos("-", AppVersion)
+#if DashPos > 0
+  #define NumericVersion Copy(AppVersion, 1, DashPos - 1)
+#else
+  #define NumericVersion AppVersion
+#endif
+#define PlusPos Pos("+", NumericVersion)
+#if PlusPos > 0
+  #define NumericVersion Copy(NumericVersion, 1, PlusPos - 1)
+#endif
 #ifndef Arch
   #define Arch "x64"
 #endif
@@ -50,7 +62,7 @@ WizardStyle=modern
 MinVersion=10.0.19041
 CloseApplications=yes
 RestartApplications=no
-VersionInfoVersion={#AppVersion}
+VersionInfoVersion={#NumericVersion}
 #if Arch == "arm64"
 ArchitecturesAllowed=arm64
 ArchitecturesInstallIn64BitMode=arm64
