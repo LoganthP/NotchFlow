@@ -469,8 +469,6 @@ Apple or Microsoft.
 Made by [Loganth P](https://github.com/LoganthP)
 
 <a href="https://loganthp.github.io/NotchFlow/"><img src="https://img.shields.io/badge/Website-NotchFlow-7C5CFF?style=for-the-badge&logo=githubpages&logoColor=white" alt="Website" /></a>
-<a href="https://github.com/LoganthP"><img src="https://img.shields.io/badge/GitHub-LoganthP-181717?style=for-the-badge&logo=github" alt="GitHub" /></a>
-<a href="https://www.linkedin.com/in/loganth-p-158667280/"><img src="https://img.shields.io/badge/LinkedIn-Loganth%20P-0A66C2?style=for-the-badge&logo=linkedin" alt="LinkedIn" /></a>
 
 <sub>⭐ Star the repo if NotchFlow lives on your desktop.</sub>
 
