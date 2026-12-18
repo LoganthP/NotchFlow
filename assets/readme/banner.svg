@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" font-family="'Segoe UI Variable Display','Segoe UI',Inter,system-ui,-apple-system,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07080C"/><stop offset="0.55" stop-color="#0E0B1F"/><stop offset="1" stop-color="#05131A"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" x2="1">
+      <stop offset="0" stop-color="#7C5CFF"/><stop offset="0.5" stop-color="#8FD3FF"/><stop offset="1" stop-color="#5EF2C2"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-0.3 0;0.3 0;-0.3 0" dur="8s" repeatCount="indefinite"/>
+    </linearGradient>
+    <radialGradient id="glowV" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#7C5CFF" stop-opacity="0.55"/><stop offset="1" stop-color="#7C5CFF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowA" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#5EF2C2" stop-opacity="0.35"/><stop offset="1" stop-color="#5EF2C2" stop-opacity="0"/></radialGradient>
+    <linearGradient id="art" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7AB6"/><stop offset="1" stop-color="#7C5CFF"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#FFFFFF" stroke-opacity="0.035"/></pattern>
+    <clipPath id="pillClip"><rect id="clipRect" x="520" y="34" width="160" height="40" rx="20">
+      <animate attributeName="x" values="520;520;390;390;450;450;520" keyTimes="0;0.15;0.3;0.55;0.7;0.85;1" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.2 .9 .3 1;0 0 1 1;.3 0 .2 1;0 0 1 1;.3 0 .2 1"/>
+      <animate attributeName="width" values="160;160;420;420;300;300;160" keyTimes="0;0.15;0.3;0.55;0.7;0.85;1" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.2 .9 .3 1;0 0 1 1;.3 0 .2 1;0 0 1 1;.3 0 .2 1"/>
+      <animate attributeName="height" values="40;40;96;96;40;40;40" keyTimes="0;0.15;0.3;0.55;0.7;0.85;1" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.2 .9 .3 1;0 0 1 1;.3 0 .2 1;0 0 1 1;.3 0 .2 1"/>
+      <animate attributeName="rx" values="20;20;30;30;20;20;20" keyTimes="0;0.15;0.3;0.55;0.7;0.85;1" dur="9s" repeatCount="indefinite"/>
+    </rect></clipPath>
+  </defs>
+
+  <rect width="1200" height="380" rx="22" fill="url(#bg)"/>
+  <rect width="1200" height="380" rx="22" fill="url(#grid)"/>
+  <ellipse cx="600" cy="70" rx="340" ry="120" fill="url(#glowV)">
+    <animate attributeName="rx" values="300;380;300" dur="6s" repeatCount="indefinite"/>
+  </ellipse>
+  <ellipse cx="980" cy="330" rx="260" ry="110" fill="url(#glowA)"/>
+  <ellipse cx="200" cy="320" rx="220" ry="90" fill="url(#glowV)" opacity="0.5"/>
+
+  <!-- the island -->
+  <g clip-path="url(#pillClip)">
+    <rect x="300" y="20" width="600" height="140" fill="#000000"/>
+    <!-- compact content: dot + equalizer -->
+    <g>
+      <animate attributeName="opacity" values="1;1;0;0;0;0;1" keyTimes="0;0.15;0.2;0.55;0.6;0.85;1" dur="9s" repeatCount="indefinite"/>
+      <circle cx="546" cy="54" r="9" fill="url(#art)"/>
+      <g fill="#5EF2C2">
+        <rect x="628" y="46" width="4" height="16" rx="2"><animate attributeName="height" values="6;16;9;14;6" dur="1.1s" repeatCount="indefinite"/><animate attributeName="y" values="51;46;49;47;51" dur="1.1s" repeatCount="indefinite"/></rect>
+        <rect x="636" y="46" width="4" height="16" rx="2"><animate attributeName="height" values="14;6;16;8;14" dur="0.9s" repeatCount="indefinite"/><animate attributeName="y" values="47;51;46;50;47" dur="0.9s" repeatCount="indefinite"/></rect>
+        <rect x="644" y="46" width="4" height="16" rx="2"><animate attributeName="height" values="8;15;6;16;8" dur="1.3s" repeatCount="indefinite"/><animate attributeName="y" values="50;46;51;46;50" dur="1.3s" repeatCount="indefinite"/></rect>
+      </g>
+    </g>
+    <!-- expanded: now playing -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;0;1;1;0;0;0" keyTimes="0;0.15;0.27;0.32;0.52;0.56;0.9;1" dur="9s" repeatCount="indefinite"/>
+      <rect x="410" y="50" width="60" height="60" rx="12" fill="url(#art)"/>
+      <text x="486" y="72" fill="#F4F4F8" font-size="17" font-weight="600">Midnight Drive</text>
+      <text x="486" y="92" fill="#A7A9B8" font-size="13">Sample Artist · Sample Album</text>
+      <rect x="486" y="101" width="290" height="4" rx="2" fill="#FFFFFF" fill-opacity="0.15"/>
+      <rect x="486" y="101" width="40" height="4" rx="2" fill="url(#brand)"><animate attributeName="width" values="40;180" dur="9s" repeatCount="indefinite"/></rect>
+      <g fill="#F4F4F8"><path d="M732 64l14 9-14 9z"/><rect x="752" y="64" width="3" height="18" rx="1"/><path d="M712 64l-12 9 12 9z"/><rect x="696" y="64" width="3" height="18" rx="1"/></g>
+    </g>
+    <!-- metric strip -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;0;1;1;0;0" keyTimes="0;0.6;0.66;0.7;0.84;0.88;1" dur="9s" repeatCount="indefinite"/>
+      <text x="474" y="59" fill="#8FD3FF" font-size="13" font-weight="600">CPU 12%</text>
+      <polyline points="538,58 548,52 556,56 566,47 576,54 586,50" fill="none" stroke="#8FD3FF" stroke-width="2" stroke-linecap="round"/>
+      <text x="604" y="59" fill="#5EF2C2" font-size="13" font-weight="600">RAM 54%</text>
+      <text x="676" y="59" fill="#F4F4F8" font-size="13" font-weight="600">21:04</text>
+    </g>
+  </g>
+
+  <text x="600" y="232" text-anchor="middle" font-size="76" font-weight="700" letter-spacing="-2" fill="url(#brand)">NotchFlow</text>
+  <text x="600" y="276" text-anchor="middle" font-size="24" fill="#E8E8F0" opacity="0.92">Your desktop, in motion.</text>
+  <text x="600" y="318" text-anchor="middle" font-size="15" fill="#9A9AA2" letter-spacing="3">NATIVE WINDOWS  ·  WINUI 3  ·  .NET 10  ·  LOCAL-ONLY  ·  OPEN SOURCE</text>
+</svg>
