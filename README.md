@@ -10,10 +10,9 @@ NotchFlow is a small native Windows app that sits at the top of your screen as a
 It changes shape as things happen: what's playing, the volume you just changed, a running timer, a low battery.
 Hover to see more, click to expand, drag it anywhere. It has no taskbar button and no tray icon unless you want one.
 
-> **Status: pre-release (0.1.0, unreleased).** The core engine, motion system, modules and Windows integrations
-> are built and unit-tested, and all C# compiles. The XAML markup, the installer and the app as a whole have
-> **not yet been built or run on Windows**: they were written in a Linux environment that cannot run the XAML
-> compiler. There is **no published download yet**. See [What is verified](#what-is-verified).
+> **Status: public beta (v0.1.0-beta.1).** The Windows x64 release workflow has successfully run the tests, published the native app, and compiled the installer. The installer is unsigned; the beta has not yet been validated on all Windows hardware. See [What is verified](#what-is-verified).
+
+[**Visit the official website →**](https://loganthp.github.io/NotchFlow/) · [**Download Windows x64 →**](https://github.com/LoganthP/NotchFlow/releases)
 
 ## Features
 
@@ -37,9 +36,7 @@ Hover to see more, click to expand, drag it anywhere. It has no taskbar button a
 
 ## Install
 
-No release has been published yet. When one is, it will be on the
-[Releases page](https://github.com/LoganthP/NotchFlow/releases) with a `SHA256SUMS.txt` file. Releases are labelled
-"unsigned" unless they have actually been Authenticode-signed.
+Download the current Windows x64 installer from the [official website](https://loganthp.github.io/NotchFlow/) or [GitHub Releases](https://github.com/LoganthP/NotchFlow/releases). The first public beta is [v0.1.0-beta.1](https://github.com/LoganthP/NotchFlow/releases/tag/v0.1.0-beta.1). Verify the installer against the release's `SHA256SUMS.txt` before installing. This build is unsigned and Windows SmartScreen may warn.
 
 To build and run it yourself, see [docs/building.md](docs/building.md).
 
