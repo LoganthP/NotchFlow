@@ -20,18 +20,6 @@
 <img src="https://img.shields.io/badge/Inno%20Setup-installer-264de4?style=for-the-badge" alt="Inno Setup" />
 <img src="https://img.shields.io/badge/GitHub%20Actions-CI-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" />
 
-<br/>
-
-<a href="https://github.com/LoganthP/NotchFlow/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/LoganthP/NotchFlow/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status" /></a>
-<a href="https://github.com/LoganthP/NotchFlow/releases"><img src="https://img.shields.io/github/v/release/LoganthP/NotchFlow?include_prereleases&style=flat-square&color=8FD3FF&label=release" alt="Latest release" /></a>
-<a href="https://github.com/LoganthP/NotchFlow/releases"><img src="https://img.shields.io/github/downloads/LoganthP/NotchFlow/total?style=flat-square&color=7C5CFF" alt="Downloads" /></a>
-<a href="https://loganthp.github.io/NotchFlow/"><img src="https://img.shields.io/badge/website-online-5EF2C2?style=flat-square&logo=githubpages&logoColor=white" alt="Website" /></a>
-<img src="https://img.shields.io/badge/platform-Windows%2010%202004%2B%20%7C%2011-0078D4?style=flat-square&logo=windows" alt="Platform" />
-<img src="https://img.shields.io/badge/arch-x64-555?style=flat-square" alt="x64" />
-<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-5EF2C2?style=flat-square" alt="MIT licence" /></a>
-<img src="https://img.shields.io/github/stars/LoganthP/NotchFlow?style=flat-square&color=7C5CFF" alt="Stars" />
-<img src="https://img.shields.io/github/last-commit/LoganthP/NotchFlow?style=flat-square&color=8FD3FF" alt="Last commit" />
-
 <br/><br/>
 
 [**Features**](#-features) ·
