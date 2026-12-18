@@ -1,0 +1,435 @@
+{
+  "schemaVersion": 3,
+  "general": {
+    "launchAtSignIn": false,
+    "showTrayIcon": false,
+    "settingsHotkey": "Ctrl\u002BAlt\u002BN",
+    "toggleHotkey": "Ctrl\u002BAlt\u002BH",
+    "workspaceHotkey": "Ctrl\u002BAlt\u002BW",
+    "suppressInFullscreen": true,
+    "appTheme": "System"
+  },
+  "appearance": {
+    "theme": "Obsidian",
+    "compactWidth": 160,
+    "compactHeight": 38,
+    "activeWidth": 300,
+    "expandedWidth": 400,
+    "expandedHeight": 160,
+    "sliverHeight": 6,
+    "cornerRadius": 19,
+    "expandedCornerRadius": 28,
+    "backgroundHex": "#000000",
+    "accentHex": "#7C5CFF",
+    "surfaceOpacity": 1,
+    "blurIntensity": 0,
+    "shadowIntensity": 0.35,
+    "fontFamily": "Segoe UI Variable Text",
+    "fontSize": 13,
+    "useArtworkAccent": true,
+    "disableAdvancedEffects": false,
+    "compactShape": "Capsule",
+    "expandedShape": "SoftPanel"
+  },
+  "motion": {
+    "preset": "Fluid",
+    "speedMultiplier": 1,
+    "stiffness": null,
+    "dampingRatio": null,
+    "reducedMotion": "FollowSystem"
+  },
+  "position": {
+    "monitor": "Primary",
+    "monitorDeviceId": null,
+    "topMargin": 10,
+    "horizontalOffset": 0,
+    "savedHorizontalOffsets": {},
+    "isLocked": false
+  },
+  "cursor": {
+    "idleMode": "FixedNotch",
+    "offsetX": 24,
+    "offsetY": 28,
+    "attractionStrength": 0.25,
+    "trackingSpeed": 0.5,
+    "idleTimeoutSeconds": 8,
+    "activationDistance": 120,
+    "returnToAnchorWhenStill": true
+  },
+  "activities": {
+    "temporaryDurationSeconds": 2.2,
+    "activeAutoCollapseSeconds": 4,
+    "maxSecondaryIndicators": 2
+  },
+  "modules": {
+    "weather": {
+      "enabled": true,
+      "priority": null,
+      "values": {}
+    }
+  },
+  "privacy": {
+    "checkForUpdates": false,
+    "includePrereleases": false
+  },
+  "accessibility": {
+    "followHighContrast": true,
+    "announceActivities": true,
+    "textScale": 1
+  },
+  "clock": {
+    "use24Hour": false,
+    "showSeconds": false,
+    "additionalTimeZones": []
+  },
+  "workspace": {
+    "defaultProfileId": null,
+    "activeProfileId": "everyday",
+    "profiles": [
+      {
+        "id": "everyday",
+        "name": "Everyday",
+        "glyph": "\uE80F",
+        "triggers": [],
+        "theme": null,
+        "motion": null,
+        "monitor": null,
+        "accent": null,
+        "idleWidget": "clock",
+        "description": null,
+        "favorite": false,
+        "hidden": false,
+        "builtIn": true,
+        "compactWidgets": [
+          "clock",
+          "media",
+          "battery"
+        ],
+        "workspaceWidgets": [
+          "media",
+          "clock",
+          "timer",
+          "volume",
+          "battery",
+          "cpu",
+          "memory",
+          "network",
+          "brightness",
+          "apps"
+        ],
+        "maxCompactIndicators": 3,
+        "widgets": {}
+      },
+      {
+        "id": "minimal",
+        "name": "Minimal",
+        "glyph": "\uE73F",
+        "triggers": [],
+        "theme": null,
+        "motion": null,
+        "monitor": null,
+        "accent": null,
+        "idleWidget": "clock",
+        "description": null,
+        "favorite": false,
+        "hidden": false,
+        "builtIn": true,
+        "compactWidgets": [
+          "clock",
+          "battery"
+        ],
+        "workspaceWidgets": [
+          "clock",
+          "battery",
+          "volume"
+        ],
+        "maxCompactIndicators": 3,
+        "widgets": {}
+      },
+      {
+        "id": "music",
+        "name": "Music",
+        "glyph": "\uE8D6",
+        "triggers": [],
+        "theme": null,
+        "motion": null,
+        "monitor": null,
+        "accent": null,
+        "idleWidget": "clock",
+        "description": null,
+        "favorite": false,
+        "hidden": false,
+        "builtIn": true,
+        "compactWidgets": [
+          "media"
+        ],
+        "workspaceWidgets": [
+          "media",
+          "volume",
+          "clock"
+        ],
+        "maxCompactIndicators": 3,
+        "widgets": {}
+      },
+      {
+        "id": "developer",
+        "name": "Developer",
+        "glyph": "\uE943",
+        "triggers": [],
+        "theme": null,
+        "motion": null,
+        "monitor": null,
+        "accent": null,
+        "idleWidget": "clock",
+        "description": null,
+        "favorite": false,
+        "hidden": false,
+        "builtIn": true,
+        "compactWidgets": [
+          "cpu",
+          "memory",
+          "docker"
+        ],
+        "workspaceWidgets": [
+          "cpu",
+          "memory",
+          "network",
+          "apps",
+          "git",
+          "devservers",
+          "docker",
+          "media"
+        ],
+        "maxCompactIndicators": 4,
+        "widgets": {}
+      },
+      {
+        "id": "devops",
+        "name": "DevOps",
+        "glyph": "\uE968",
+        "triggers": [],
+        "theme": null,
+        "motion": null,
+        "monitor": null,
+        "accent": null,
+        "idleWidget": "clock",
+        "description": null,
+        "favorite": false,
+        "hidden": false,
+        "builtIn": true,
+        "compactWidgets": [
+          "docker",
+          "cpu",
+          "network"
+        ],
+        "workspaceWidgets": [
+          "docker",
+          "cpu",
+          "memory",
+          "network",
+          "storage",
+          "devservers"
+        ],
+        "maxCompactIndicators": 4,
+        "widgets": {}
+      },
+      {
+        "id": "productivity",
+        "name": "Productivity",
+        "glyph": "\uE916",
+        "triggers": [],
+        "theme": null,
+        "motion": null,
+        "monitor": null,
+        "accent": null,
+        "idleWidget": "clock",
+        "description": null,
+        "favorite": false,
+        "hidden": false,
+        "builtIn": true,
+        "compactWidgets": [
+          "clock",
+          "timer"
+        ],
+        "workspaceWidgets": [
+          "clock",
+          "timer",
+          "media",
+          "apps"
+        ],
+        "maxCompactIndicators": 3,
+        "widgets": {}
+      },
+      {
+        "id": "performance",
+        "name": "System performance",
+        "glyph": "\uE9D9",
+        "triggers": [],
+        "theme": null,
+        "motion": null,
+        "monitor": null,
+        "accent": null,
+        "idleWidget": "clock",
+        "description": null,
+        "favorite": false,
+        "hidden": false,
+        "builtIn": true,
+        "compactWidgets": [
+          "cpu",
+          "memory",
+          "gpu"
+        ],
+        "workspaceWidgets": [
+          "cpu",
+          "gpu",
+          "memory",
+          "storage",
+          "network",
+          "apps"
+        ],
+        "maxCompactIndicators": 4,
+        "widgets": {}
+      }
+    ],
+    "autoSwitch": false,
+    "switchRules": [],
+    "doNotDisturb": false,
+    "maxWidth": 720,
+    "maxHeight": 520,
+    "active": {
+      "id": "everyday",
+      "name": "Everyday",
+      "glyph": "\uE80F",
+      "triggers": [],
+      "theme": null,
+      "motion": null,
+      "monitor": null,
+      "accent": null,
+      "idleWidget": "clock",
+      "description": null,
+      "favorite": false,
+      "hidden": false,
+      "builtIn": true,
+      "compactWidgets": [
+        "clock",
+        "media",
+        "battery"
+      ],
+      "workspaceWidgets": [
+        "media",
+        "clock",
+        "timer",
+        "volume",
+        "battery",
+        "cpu",
+        "memory",
+        "network",
+        "brightness",
+        "apps"
+      ],
+      "maxCompactIndicators": 3,
+      "widgets": {}
+    }
+  },
+  "widgets": {
+    "weather": {
+      "locations": "London | 51.51 | -0.13",
+      "fahrenheit": false,
+      "animated": true,
+      "showLocation": true,
+      "showDetails": true,
+      "minutes": 30,
+      "days": 3
+    },
+    "clock": {
+      "style": "Gradient",
+      "zone": "UTC",
+      "locale": "",
+      "showPeriod": true,
+      "showDate": true,
+      "showWeekday": true,
+      "showIcon": true,
+      "icon": "Minimal",
+      "iconPosition": "Left",
+      "customIcon": "\u2605",
+      "compactSize": 13,
+      "gap": 8,
+      "autoWidth": true,
+      "use24Hour": true,
+      "showSeconds": true,
+      "leadingZero": false,
+      "separator": ":",
+      "dateFormat": "ddd d MMM",
+      "timeSize": 34,
+      "secondsSize": 16,
+      "weight": "SemiBold",
+      "letterSpacing": 0,
+      "alignment": "Center",
+      "fontFamily": null,
+      "timeZones": []
+    },
+    "media": {
+      "layout": "Detailed",
+      "pauseSeconds": 5,
+      "keepPaused": false,
+      "artworkOpacity": 1,
+      "artworkRight": false,
+      "showAlbum": true,
+      "showArtwork": true,
+      "artworkSize": 96,
+      "artworkShape": "Rounded",
+      "artworkBackground": true,
+      "showSourceIcon": true,
+      "showWaveform": true,
+      "compactProgress": true,
+      "progress": "Line",
+      "controlSize": 40,
+      "titleSize": 16,
+      "titleWeight": "SemiBold",
+      "marquee": false
+    },
+    "monitoring": {
+      "visibleIntervalSeconds": 1,
+      "backgroundIntervalSeconds": 5,
+      "processIntervalSeconds": 3,
+      "historySeconds": 120,
+      "networkUnit": "BytesPerSecond",
+      "normalizeProcessCpuToAllCores": true,
+      "drives": [],
+      "networkInterface": null,
+      "cpuAlertPercent": 90,
+      "memoryAlertPercent": 90,
+      "alertSustainSeconds": 10,
+      "cpuAlerts": false,
+      "memoryAlerts": false,
+      "graphLineThickness": 1.5,
+      "graphFillOpacity": 0.18,
+      "graphGrid": false,
+      "warningPercent": 75,
+      "criticalPercent": 90
+    },
+    "docker": {
+      "enabled": true,
+      "endpoint": "npipe://./pipe/docker_engine",
+      "intervalSeconds": 5,
+      "statsWhenVisible": true,
+      "notifyUnhealthy": true,
+      "allowContainerActions": true
+    },
+    "devServers": {
+      "servers": [],
+      "intervalSeconds": 10,
+      "notifyDown": true
+    },
+    "git": {
+      "repositories": [],
+      "intervalSeconds": 30
+    },
+    "apps": {
+      "watched": [],
+      "showOtherApps": true,
+      "maxGroups": 12
+    }
+  },
+  "onboardingCompleted": false
+}

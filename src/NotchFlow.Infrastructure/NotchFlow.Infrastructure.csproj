@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Configuration persistence, logging, update checks and caches. Portable so it can be tested anywhere. -->
+  <PropertyGroup>
+    <TargetFramework>$(NotchFlowPortableTfm)</TargetFramework>
+    <RootNamespace>NotchFlow.Infrastructure</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NotchFlow.Core\NotchFlow.Core.csproj" />
+    <PackageReference Include="Microsoft.Extensions.Logging" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="NotchFlow.Core.Tests" />
+  </ItemGroup>
+</Project>

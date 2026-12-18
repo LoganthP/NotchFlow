@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Built-in modules. They depend only on Core contracts (including NotchFlow.Core.Platform interfaces),
+       so they are portable and unit-testable; NotchFlow.Windows provides the real services. -->
+  <PropertyGroup>
+    <TargetFramework>$(NotchFlowPortableTfm)</TargetFramework>
+    <RootNamespace>NotchFlow.Modules</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NotchFlow.Core\NotchFlow.Core.csproj" />
+    <ProjectReference Include="..\NotchFlow.Infrastructure\NotchFlow.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="NotchFlow.Core.Tests" />
+  </ItemGroup>
+</Project>

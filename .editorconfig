@@ -1,0 +1,34 @@
+root = true
+
+[*]
+charset = utf-8
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{json,yml,yaml,props,targets,csproj,xml,xaml,iss,md,ts,tsx}]
+indent_size = 2
+
+[*.{sh}]
+end_of_line = lf
+
+[*.cs]
+csharp_style_namespace_declarations = file_scoped:warning
+csharp_style_var_for_built_in_types = true:suggestion
+csharp_style_var_when_type_is_apparent = true:suggestion
+dotnet_sort_system_directives_first = true
+
+# Logging calls here are not on hot paths; message templates are clearer than generated delegates.
+dotnet_diagnostic.CA1848.severity = suggestion
+dotnet_diagnostic.CA1873.severity = suggestion
+# "End"/"Get" are natural names in a C#-only contract.
+dotnet_diagnostic.CA1716.severity = none
+# UI-thread code intentionally resumes on the captured context.
+dotnet_diagnostic.CA2007.severity = none
+# Test method names use underscores.
+dotnet_diagnostic.CA1707.severity = none
+
+[tests/**.cs]
+dotnet_diagnostic.CA1515.severity = none
+dotnet_diagnostic.CA2000.severity = none

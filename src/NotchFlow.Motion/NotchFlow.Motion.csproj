@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Platform-independent motion maths. The UI layer drives it from the compositor's frame callback. -->
+  <PropertyGroup>
+    <TargetFramework>$(NotchFlowPortableTfm)</TargetFramework>
+    <RootNamespace>NotchFlow.Motion</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NotchFlow.Core\NotchFlow.Core.csproj" />
+  </ItemGroup>
+</Project>

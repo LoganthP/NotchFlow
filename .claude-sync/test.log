@@ -1,0 +1,34 @@
+ 
+  Determining projects to restore...
+  Restored C:\Users\logan\Downloads\NotchFlow\src\NotchFlow.Infrastructure\NotchFlow.Infrastructure.csproj (in 5.57 sec).
+  Restored C:\Users\logan\Downloads\NotchFlow\src\NotchFlow.Core\NotchFlow.Core.csproj (in 5.57 sec).
+  Restored C:\Users\logan\Downloads\NotchFlow\src\NotchFlow.Modules\NotchFlow.Modules.csproj (in 5.57 sec).
+  1 of 4 projects are up-to-date for restore.
+  NotchFlow.Core -> C:\Users\logan\Downloads\NotchFlow\src\NotchFlow.Core\bin\Debug\net10.0\NotchFlow.Core.dll
+  NotchFlow.Infrastructure -> C:\Users\logan\Downloads\NotchFlow\src\NotchFlow.Infrastructure\bin\Debug\net10.0\NotchFlow.Infrastructure.dll
+  NotchFlow.Modules -> C:\Users\logan\Downloads\NotchFlow\src\NotchFlow.Modules\bin\Debug\net10.0\NotchFlow.Modules.dll
+  NotchFlow.Core.Tests -> C:\Users\logan\Downloads\NotchFlow\tests\NotchFlow.Core.Tests\bin\Debug\net10.0\NotchFlow.Core.Tests.dll
+Test run for C:\Users\logan\Downloads\NotchFlow\tests\NotchFlow.Core.Tests\bin\Debug\net10.0\NotchFlow.Core.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   155, Skipped:     0, Total:   155, Duration: 1 s - NotchFlow.Core.Tests.dll (net10.0)
+  Determining projects to restore...
+  Restored C:\Users\logan\Downloads\NotchFlow\src\NotchFlow.Motion\NotchFlow.Motion.csproj (in 319 ms).
+  2 of 3 projects are up-to-date for restore.
+  NotchFlow.Core -> C:\Users\logan\Downloads\NotchFlow\src\NotchFlow.Core\bin\Debug\net10.0\NotchFlow.Core.dll
+  NotchFlow.Motion -> C:\Users\logan\Downloads\NotchFlow\src\NotchFlow.Motion\bin\Debug\net10.0\NotchFlow.Motion.dll
+  NotchFlow.Motion.Tests -> C:\Users\logan\Downloads\NotchFlow\tests\NotchFlow.Motion.Tests\bin\Debug\net10.0\NotchFlow.Motion.Tests.dll
+Test run for C:\Users\logan\Downloads\NotchFlow\tests\NotchFlow.Motion.Tests\bin\Debug\net10.0\NotchFlow.Motion.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    22, Skipped:     0, Total:    22, Duration: 48 ms - NotchFlow.Motion.Tests.dll (net10.0)
+  Determining projects to restore...
+  Restored C:\Users\logan\Downloads\NotchFlow\src\NotchFlow.Windows\NotchFlow.Windows.csproj (in 373 ms).
+  2 of 3 projects are up-to-date for restore.
+  NotchFlow.Core -> C:\Users\logan\Downloads\NotchFlow\src\NotchFlow.Core\bin\x64\Debug\net10.0\NotchFlow.Core.dll
+  NotchFlow.Windows -> C:\Users\logan\Downloads\NotchFlow\src\NotchFlow.Windows\bin\x64\Debug\net10.0-windows10.0.19041.0\NotchFlow.Windows.dll
+  NotchFlow.Windows.Tests -> C:\Users\logan\Downloads\NotchFlow\tests\NotchFlow.Windows.Tests\bin\x64\Debug\net10.0-windows10.0.19041.0\NotchFlow.Windows.Tests.dll
+Test run for C:\Users\logan\Downloads\NotchFlow\tests\NotchFlow.Windows.Tests\bin\x64\Debug\net10.0-windows10.0.19041.0\NotchFlow.Windows.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    16, Skipped:     0, Total:    16, Duration: 57 ms - NotchFlow.Windows.Tests.dll (net10.0)

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Windows platform services: Win32 interop, WinRT APIs, Core Audio COM.
+       Deliberately has no Windows App SDK / XAML dependency, so it compiles on any OS
+       (EnableWindowsTargeting) and can be built in CI before the WinUI projects. -->
+  <PropertyGroup>
+    <TargetFramework>$(NotchFlowWindowsTfm)</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <RootNamespace>NotchFlow.Windows</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Platforms>x64;ARM64</Platforms>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NotchFlow.Core\NotchFlow.Core.csproj" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="System.Management" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="NotchFlow.Windows.Tests" />
+  </ItemGroup>
+</Project>

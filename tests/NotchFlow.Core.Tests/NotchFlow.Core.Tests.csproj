@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Covers Core, Infrastructure and Modules. Runs on Windows, Linux and macOS. -->
+  <PropertyGroup>
+    <TargetFramework>$(NotchFlowPortableTfm)</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\NotchFlow.Core\NotchFlow.Core.csproj" />
+    <ProjectReference Include="..\..\src\NotchFlow.Infrastructure\NotchFlow.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\NotchFlow.Modules\NotchFlow.Modules.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- LaunchOptions is portable; compile it here so the Windows-only app project's parsing is tested everywhere. -->
+    <Compile Include="..\..\src\NotchFlow.App\LaunchOptions.cs" Link="Linked\LaunchOptions.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

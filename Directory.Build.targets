@@ -1,0 +1,8 @@
+<Project>
+  <!-- Evaluated after each project file, so UseWinUI is known here.
+       CI treats warnings as errors for every project that has been compiled clean so far.
+       The WinUI projects join once they have a clean Windows build (see docs/release-checklist.md). -->
+  <PropertyGroup Condition="'$(CI)' == 'true' and '$(UseWinUI)' != 'true'">
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+</Project>

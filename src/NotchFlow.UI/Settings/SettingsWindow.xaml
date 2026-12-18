@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  NotchFlow Settings Studio: "Your desktop, in motion."
+  Three regions: a custom navigation rail, the central workspace (code-built pages plus the settings panels below),
+  and a right inspector holding the desktop-simulation preview. Studio colours come from the Obsidian Studio tokens.
+-->
+<Window
+    x:Class="NotchFlow.UI.Settings.SettingsWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:NotchFlow.UI.Settings"
+    Title="NotchFlow Settings">
+
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid x:Name="RootGrid">
+        <Grid.Resources>
+            <!-- Lightweight styling: re-points WinUI's own control brushes at the NotchFlow tokens so native, accessible
+                 controls (toggles, sliders, combo boxes, buttons) carry the product identity. -->
+            <ResourceDictionary>
+                <ResourceDictionary.ThemeDictionaries>
+                    <ResourceDictionary x:Key="Dark">
+                        <Color x:Key="NfAccent">#A78BFA</Color>
+                        <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#A78BFA" />
+                        <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#B9A3FB" />
+                        <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#9478F0" />
+                        <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="#C4B5FD" />
+                        <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="#0B0D12" />
+                        <SolidColorBrush x:Key="CardBackgroundFillColorDefaultBrush" Color="#191D29" />
+                        <SolidColorBrush x:Key="CardStrokeColorDefaultBrush" Color="#14FFFFFF" />
+                        <SolidColorBrush x:Key="ControlFillColorDefaultBrush" Color="#222738" />
+                        <SolidColorBrush x:Key="ControlFillColorSecondaryBrush" Color="#2A3044" />
+                        <SolidColorBrush x:Key="TextFillColorSecondaryBrush" Color="#A0A7B8" />
+                        <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#A78BFA" />
+                        <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#B9A3FB" />
+                        <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="#0B0D12" />
+                        <SolidColorBrush x:Key="SliderTrackValueFill" Color="#A78BFA" />
+                        <SolidColorBrush x:Key="SliderThumbBackground" Color="#A78BFA" />
+                    </ResourceDictionary>
+                    <ResourceDictionary x:Key="Light">
+                        <Color x:Key="NfAccent">#6D4FD8</Color>
+                        <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#6D4FD8" />
+                        <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#7C62DD" />
+                        <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#5B3FC4" />
+                        <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="#5B3FC4" />
+                        <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="#FFFFFF" />
+                        <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#6D4FD8" />
+                        <SolidColorBrush x:Key="SliderTrackValueFill" Color="#6D4FD8" />
+                        <SolidColorBrush x:Key="SliderThumbBackground" Color="#6D4FD8" />
+                    </ResourceDictionary>
+                    <ResourceDictionary x:Key="HighContrast" />
+                </ResourceDictionary.ThemeDictionaries>
+            </ResourceDictionary>
+        </Grid.Resources>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="52" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Title bar: brand mark, product name and tagline. Draggable. -->
+        <Grid x:Name="AppTitleBar" Padding="18,0,150,0" ColumnSpacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                <Border Width="24" Height="24" CornerRadius="8">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#A78BFA" Offset="0" />
+                            <GradientStop Color="#60A5FA" Offset="1" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Border Width="12" Height="5" CornerRadius="2.5" Background="#0B0D12" VerticalAlignment="Center" />
+                </Border>
+                <TextBlock Text="NotchFlow" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" />
+                <TextBlock Text="Your desktop, in motion." FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
+            </StackPanel>
+        </Grid>
+
+        <Grid x:Name="Body" Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Custom navigation rail (built in code: grouped destinations, animated indicator, collapsible labels). -->
+            <Border x:Name="RailHost" Padding="10,6,6,14" />
+
+            <Grid Grid.Column="1" RowSpacing="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <InfoBar
+                    Grid.Row="0"
+                    Margin="20,0,20,0"
+                    IsOpen="{x:Bind ViewModel.IsSafeMode, Mode=OneWay}"
+                    Severity="Warning"
+                    IsClosable="False"
+                    Title="Safe mode is active"
+                    Message="Optional modules and advanced effects are paused so NotchFlow stays stable. Turn off Safe Mode in Troubleshooting whenever you are ready." />
+
+                <ScrollViewer x:Name="SectionScroll" Grid.Row="1" Padding="20,0,20,24" HorizontalScrollMode="Disabled">
+                    <StackPanel x:Name="Sections" Spacing="16" MaxWidth="1080">
+
+                        <!-- Code-built pages (Overview, Widget Studio, theme gallery, workspaces, monitoring, integrations). -->
+                        <StackPanel x:Name="PageHost" Spacing="16" />
+
+                        <!-- General -->
+                        <StackPanel x:Name="SectionGeneral" Spacing="12">
+                            <TextBlock Text="General" Style="{StaticResource SubtitleTextBlockStyle}" />
+                            <ComboBox Header="Settings window theme" SelectedIndex="{x:Bind ViewModel.AppThemeIndex, Mode=TwoWay}" MinWidth="240">
+                                <x:String>Follow Windows theme</x:String>
+                                <x:String>Dark</x:String>
+                                <x:String>Light</x:String>
+                            </ComboBox>
+                            <ToggleSwitch Header="Launch NotchFlow at Windows sign-in" IsOn="{x:Bind ViewModel.LaunchAtSignIn, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Show optional system tray icon" IsOn="{x:Bind ViewModel.ShowTrayIcon, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Hide automatically during fullscreen apps, games and presentations" IsOn="{x:Bind ViewModel.SuppressInFullscreen, Mode=TwoWay}" />
+                            <TextBlock TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                       Text="Right-click the floating island at any time for quick controls, or reopen settings from the Start menu or your keyboard shortcut." />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Content="Show or hide island" Command="{x:Bind ViewModel.ToggleIslandCommand}" />
+                                <Button Content="Pause or resume" Command="{x:Bind ViewModel.TogglePauseCommand}" />
+                                <Button Content="Quit NotchFlow" Command="{x:Bind ViewModel.ExitAppCommand}" />
+                            </StackPanel>
+                            <TextBlock Text="Configuration" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,12,0,0" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Content="Import…" Click="OnImportConfig" />
+                                <Button Content="Export…" Click="OnExportConfig" />
+                                <Button Content="Restore factory defaults" Command="{x:Bind ViewModel.RestoreDefaultsCommand}" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Appearance -->
+                        <StackPanel x:Name="SectionAppearance" Spacing="12">
+                            <TextBlock Text="Size and surface" Style="{StaticResource SubtitleTextBlockStyle}" />
+                            <ToggleSwitch Header="Tint accents from album artwork" IsOn="{x:Bind ViewModel.UseArtworkAccent, Mode=TwoWay}" />
+                            <Slider Header="Compact width (px)" Minimum="80" Maximum="400" Value="{x:Bind ViewModel.CompactWidth, Mode=TwoWay}" />
+                            <Slider Header="Compact height (px)" Minimum="24" Maximum="80" Value="{x:Bind ViewModel.CompactHeight, Mode=TwoWay}" />
+                            <Slider Header="Active width (px)" Minimum="120" Maximum="700" Value="{x:Bind ViewModel.ActiveWidth, Mode=TwoWay}" />
+                            <Slider Header="Expanded width (px)" Minimum="200" Maximum="900" Value="{x:Bind ViewModel.ExpandedWidth, Mode=TwoWay}" />
+                            <Slider Header="Expanded height (px)" Minimum="80" Maximum="480" Value="{x:Bind ViewModel.ExpandedHeight, Mode=TwoWay}" />
+                            <Slider Header="Corner radius (px)" Minimum="0" Maximum="60" Value="{x:Bind ViewModel.CornerRadius, Mode=TwoWay}" />
+                            <Slider Header="Expanded corner radius (px)" Minimum="0" Maximum="80" Value="{x:Bind ViewModel.ExpandedCornerRadius, Mode=TwoWay}" />
+                            <Slider Header="Font size (pt)" Minimum="9" Maximum="24" Value="{x:Bind ViewModel.FontSize, Mode=TwoWay}" />
+                            <TextBox Header="Font family" Text="{x:Bind ViewModel.FontFamily, Mode=TwoWay}" MaxWidth="320" HorizontalAlignment="Left" />
+                            <StackPanel Spacing="12" Visibility="{x:Bind ViewModel.IsCustomTheme, Mode=OneWay}">
+                                <TextBlock Text="Custom theme" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                <Slider Header="Surface opacity (%)" Minimum="30" Maximum="100" Value="{x:Bind ViewModel.SurfaceOpacity, Mode=TwoWay}" />
+                                <Slider Header="Blur intensity (%)" Minimum="0" Maximum="100" Value="{x:Bind ViewModel.BlurIntensity, Mode=TwoWay}" />
+                                <Slider Header="Shadow intensity (%)" Minimum="0" Maximum="100" Value="{x:Bind ViewModel.ShadowIntensity, Mode=TwoWay}" />
+                                <StackPanel Orientation="Horizontal" Spacing="24">
+                                    <StackPanel>
+                                        <TextBlock Text="Background" />
+                                        <ColorPicker Color="{x:Bind ViewModel.BackgroundColor, Mode=TwoWay}" IsAlphaEnabled="False" IsMoreButtonVisible="False" IsColorSliderVisible="True" IsColorChannelTextInputVisible="False" />
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <TextBlock Text="Accent" />
+                                        <ColorPicker Color="{x:Bind ViewModel.AccentColor, Mode=TwoWay}" IsAlphaEnabled="False" IsMoreButtonVisible="False" IsColorSliderVisible="True" IsColorChannelTextInputVisible="False" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Content="Undo" Command="{x:Bind ViewModel.UndoAppearanceCommand}" IsEnabled="{x:Bind ViewModel.CanUndoAppearance, Mode=OneWay}" />
+                                <Button Content="Reset appearance" Command="{x:Bind ViewModel.ResetAppearanceCommand}" />
+                                <Button Content="Import theme…" Click="OnImportTheme" />
+                                <Button Content="Export theme…" Click="OnExportTheme" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Motion -->
+                        <StackPanel x:Name="SectionMotion" Spacing="12">
+                            <TextBlock Text="Motion and animations" Style="{StaticResource SubtitleTextBlockStyle}" />
+                            <ComboBox Header="Spring preset" SelectedIndex="{x:Bind ViewModel.MotionPresetIndex, Mode=TwoWay}" MinWidth="260">
+                                <x:String>Fluid — soft, natural springs</x:String>
+                                <x:String>Snappy — fast, crisp settle</x:String>
+                                <x:String>Silky — smooth and polished</x:String>
+                                <x:String>Elastic — playful bounce</x:String>
+                                <x:String>Minimal — restrained</x:String>
+                                <x:String>Reduced motion</x:String>
+                            </ComboBox>
+                            <Slider Header="Animation speed (×)" Minimum="0.25" Maximum="3" StepFrequency="0.05" Value="{x:Bind ViewModel.SpeedMultiplier, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Custom spring physics" IsOn="{x:Bind ViewModel.OverrideSpring, Mode=TwoWay}" />
+                            <StackPanel Spacing="12" Visibility="{x:Bind ViewModel.OverrideSpring, Mode=OneWay}">
+                                <Slider Header="Stiffness" Minimum="20" Maximum="2000" Value="{x:Bind ViewModel.Stiffness, Mode=TwoWay}" />
+                                <Slider Header="Damping ratio (1 = no bounce)" Minimum="0.2" Maximum="2" StepFrequency="0.05" Value="{x:Bind ViewModel.DampingRatio, Mode=TwoWay}" />
+                            </StackPanel>
+                            <ComboBox Header="Reduce motion" SelectedIndex="{x:Bind ViewModel.ReducedMotionIndex, Mode=TwoWay}" MinWidth="260">
+                                <x:String>Follow Windows setting</x:String>
+                                <x:String>Always reduce</x:String>
+                                <x:String>Never reduce</x:String>
+                            </ComboBox>
+                            <Button Content="Reset motion" Command="{x:Bind ViewModel.ResetMotionCommand}" />
+                        </StackPanel>
+
+                        <!-- Cursor behavior -->
+                        <StackPanel x:Name="SectionCursor" Spacing="12">
+                            <TextBlock Text="Cursor behavior" Style="{StaticResource SubtitleTextBlockStyle}" />
+                            <ComboBox Header="Primary idle mode" SelectedIndex="{x:Bind ViewModel.IdleModeIndex, Mode=TwoWay}" MinWidth="280">
+                                <x:String>Fixed top-center</x:String>
+                                <x:String>Reveal from top edge</x:String>
+                                <x:String>Magnetic cursor-aware</x:String>
+                                <x:String>Follow the cursor</x:String>
+                                <x:String>Appear on cursor approach</x:String>
+                                <x:String>Floating ambient</x:String>
+                                <x:String>Hidden when idle</x:String>
+                            </ComboBox>
+                            <Slider Header="Cursor horizontal offset (px)" Minimum="-200" Maximum="200" Value="{x:Bind ViewModel.CursorOffsetX, Mode=TwoWay}" />
+                            <Slider Header="Cursor vertical offset (px)" Minimum="-200" Maximum="200" Value="{x:Bind ViewModel.CursorOffsetY, Mode=TwoWay}" />
+                            <Slider Header="Magnetic attraction (%)" Minimum="0" Maximum="100" Value="{x:Bind ViewModel.AttractionStrength, Mode=TwoWay}" />
+                            <Slider Header="Tracking speed (%)" Minimum="5" Maximum="100" Value="{x:Bind ViewModel.TrackingSpeed, Mode=TwoWay}" />
+                            <Slider Header="Return-to-anchor idle timeout (seconds)" Minimum="1" Maximum="120" Value="{x:Bind ViewModel.IdleTimeoutSeconds, Mode=TwoWay}" />
+                            <Slider Header="Proximity activation distance (px)" Minimum="10" Maximum="600" Value="{x:Bind ViewModel.ActivationDistance, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Return smoothly to anchor when cursor rests" IsOn="{x:Bind ViewModel.ReturnToAnchorWhenStill, Mode=TwoWay}" />
+                            <TextBlock TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                       Text="In Follow mode, moving directly toward the island automatically pauses it so you can easily catch and click it. Cursor coordinates remain strictly local and are never stored." />
+                            <Button Content="Reset cursor behavior" Command="{x:Bind ViewModel.ResetCursorCommand}" />
+                        </StackPanel>
+
+                        <!-- Position and displays -->
+                        <StackPanel x:Name="SectionPosition" Spacing="12">
+                            <TextBlock Text="Position and displays" Style="{StaticResource SubtitleTextBlockStyle}" />
+                            <ComboBox Header="Show island on" SelectedIndex="{x:Bind ViewModel.MonitorSelectionIndex, Mode=TwoWay}" MinWidth="260">
+                                <x:String>Primary display</x:String>
+                                <x:String>Display with the cursor</x:String>
+                                <x:String>A specific display</x:String>
+                            </ComboBox>
+                            <ComboBox Header="Specific display" ItemsSource="{x:Bind ViewModel.MonitorOptions}" DisplayMemberPath="Label"
+                                      SelectedItem="{x:Bind ViewModel.SelectedMonitor, Mode=TwoWay}" MinWidth="360" />
+                            <ToggleSwitch Header="Lock island position (prevent dragging)" IsOn="{x:Bind ViewModel.LockPosition, Mode=TwoWay}" />
+                            <Slider Header="Distance from top edge (px)" Minimum="0" Maximum="200" Value="{x:Bind ViewModel.TopMargin, Mode=TwoWay}" />
+                            <Slider Header="Horizontal offset from center (px)" Minimum="-1000" Maximum="1000" Value="{x:Bind ViewModel.HorizontalOffset, Mode=TwoWay}" />
+                            <TextBlock TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                       Text="When unlocked, drag the island anywhere along the top of a display; its position is remembered per monitor." />
+                            <Button Content="Reset dragged positions" Command="{x:Bind ViewModel.ResetPositionsCommand}" />
+                        </StackPanel>
+
+                        <!-- Widgets and activities -->
+                        <StackPanel x:Name="SectionModules" Spacing="12">
+                            <TextBlock Text="Modules" Style="{StaticResource SubtitleTextBlockStyle}" />
+                            <TextBlock TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                       Text="Each module runs inside its own fault boundary. Unsupported hardware features (such as desktop battery or monitor brightness) disable gracefully without affecting NotchFlow." />
+                            <ItemsControl ItemsSource="{x:Bind ViewModel.Modules}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="local:ModuleItemViewModel">
+                                        <Expander HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Margin="0,0,0,8">
+                                            <Expander.Header>
+                                                <Grid ColumnSpacing="12" Padding="0,8">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <StackPanel>
+                                                        <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                                        <TextBlock Text="{x:Bind Description}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                                        <TextBlock Text="{x:Bind Status, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                                    </StackPanel>
+                                                    <ToggleSwitch Grid.Column="1" IsOn="{x:Bind Enabled, Mode=TwoWay}" OnContent="" OffContent="" AutomationProperties.Name="{x:Bind Name}" />
+                                                </Grid>
+                                            </Expander.Header>
+                                            <StackPanel Spacing="8">
+                                                <ComboBox Header="Activity priority" SelectedIndex="{x:Bind PriorityIndex, Mode=TwoWay}" MinWidth="180">
+                                                    <x:String>Module default</x:String>
+                                                    <x:String>Ambient</x:String>
+                                                    <x:String>Low</x:String>
+                                                    <x:String>Normal</x:String>
+                                                    <x:String>High</x:String>
+                                                    <x:String>Urgent</x:String>
+                                                    <x:String>Critical</x:String>
+                                                </ComboBox>
+                                                <ItemsControl ItemsSource="{x:Bind Settings}">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate x:DataType="local:ModuleSettingViewModel">
+                                                            <StackPanel Margin="0,4">
+                                                                <ToggleSwitch Header="{x:Bind Label}" IsOn="{x:Bind BoolValue, Mode=TwoWay}" Visibility="{x:Bind IsToggle}" />
+                                                                <NumberBox Header="{x:Bind Label}" Value="{x:Bind NumberValue, Mode=TwoWay}" Minimum="{x:Bind Min}" Maximum="{x:Bind Max}"
+                                                                           SpinButtonPlacementMode="Inline" Visibility="{x:Bind IsNumber}" MaxWidth="240" HorizontalAlignment="Left" />
+                                                                <TextBox Header="{x:Bind Label}" Text="{x:Bind TextValue, Mode=TwoWay}" Visibility="{x:Bind IsText}" MaxWidth="360" HorizontalAlignment="Left" />
+                                                            </StackPanel>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </StackPanel>
+                                        </Expander>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <TextBlock Text="Activity display" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,8,0,0" />
+                            <Slider Header="Auto-collapse active view after (seconds)" Minimum="1" Maximum="30" Value="{x:Bind ViewModel.ActiveAutoCollapseSeconds, Mode=TwoWay}" />
+                            <Slider Header="Maximum secondary indicator pills" Minimum="0" Maximum="4" StepFrequency="1" Value="{x:Bind ViewModel.MaxSecondaryIndicators, Mode=TwoWay}" />
+                            <Button Content="Open Windows sound settings" Click="OnOpenSoundSettings" />
+                        </StackPanel>
+
+                        <!-- Keyboard shortcuts -->
+                        <StackPanel x:Name="SectionShortcuts" Spacing="12">
+                            <TextBlock Text="Keyboard shortcuts" Style="{StaticResource SubtitleTextBlockStyle}" />
+                            <TextBox Header="Open settings" Text="{x:Bind ViewModel.SettingsHotkey, Mode=TwoWay}" MaxWidth="240" HorizontalAlignment="Left" />
+                            <TextBox Header="Show or hide island" Text="{x:Bind ViewModel.ToggleHotkey, Mode=TwoWay}" MaxWidth="240" HorizontalAlignment="Left" />
+                            <TextBlock Text="{x:Bind ViewModel.HotkeyStatus, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                            <TextBlock Text="{x:Bind ViewModel.HotkeyMessage, Mode=OneWay}" Foreground="{ThemeResource SystemFillColorCriticalBrush}" TextWrapping="Wrap" />
+                            <TextBlock TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                       Text="Format: Ctrl+Alt+N. If another app already uses a combination, Windows reports a conflict and NotchFlow keeps running without failing." />
+                        </StackPanel>
+
+                        <!-- Performance -->
+                        <StackPanel x:Name="SectionPerformance" Spacing="12">
+                            <TextBlock Text="Performance" Style="{StaticResource SubtitleTextBlockStyle}" />
+                            <Border CornerRadius="8" Padding="14" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                                <TextBlock Text="{x:Bind ViewModel.PerformanceSummary, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                            </Border>
+                            <ToggleSwitch Header="Disable advanced visual effects (solid surface, reduced overhead)" IsOn="{x:Bind ViewModel.DisableAdvancedEffects, Mode=TwoWay}" />
+                            <TextBlock TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                       Text="Targets: under 1% CPU when idle and under 150 MB memory. Spring animations unsubscribe from CompositionTarget.Rendering immediately when settled." />
+                            <Button Content="Open log folder" Command="{x:Bind ViewModel.OpenLogFolderCommand}" />
+                        </StackPanel>
+
+                        <!-- Accessibility -->
+                        <StackPanel x:Name="SectionAccessibility" Spacing="12">
+                            <TextBlock Text="Accessibility" Style="{StaticResource SubtitleTextBlockStyle}" />
+                            <ToggleSwitch Header="Follow Windows high-contrast colors" IsOn="{x:Bind ViewModel.FollowHighContrast, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Announce new activities to screen readers" IsOn="{x:Bind ViewModel.AnnounceActivities, Mode=TwoWay}" />
+                            <Slider Header="Text size (%)" Minimum="75" Maximum="200" Value="{x:Bind ViewModel.TextScale, Mode=TwoWay}" />
+                            <TextBlock TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                       Text="Reduced motion is configured under Motion. The island supports Enter/Space to expand and Escape to collapse." />
+                        </StackPanel>
+
+                        <!-- Troubleshooting -->
+                        <StackPanel x:Name="SectionTroubleshooting" Spacing="12">
+                            <TextBlock Text="Troubleshooting" Style="{StaticResource SubtitleTextBlockStyle}" />
+                            <Border CornerRadius="8" Padding="14" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="Application health" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                    <TextBlock Text="{x:Bind ViewModel.HealthSummary, Mode=OneWay}" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+
+                            <ToggleSwitch Header="Safe mode (essential clock only, reduced animations &amp; effects)" IsOn="{x:Bind ViewModel.IsSafeMode, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Disable advanced visual effects" IsOn="{x:Bind ViewModel.DisableAdvancedEffects, Mode=TwoWay}" />
+
+                            <TextBlock Text="Module status" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,6,0,0" />
+                            <ItemsControl ItemsSource="{x:Bind ViewModel.Modules}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="local:ModuleItemViewModel">
+                                        <Border CornerRadius="6" Padding="12,8" Margin="0,0,0,6" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                                            <Grid ColumnSpacing="12">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel>
+                                                    <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                                    <TextBlock Text="{x:Bind Status, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                                </StackPanel>
+                                                <Button Grid.Column="1" Content="Restart" Command="{x:Bind RestartModuleCommand}" VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <TextBlock Text="Recovery actions" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,6,0,0" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Content="Open log folder" Command="{x:Bind ViewModel.OpenLogFolderCommand}" />
+                                <Button Content="Restore island" Command="{x:Bind ViewModel.ShowIslandCommand}" />
+                                <Button Content="Restart app" Command="{x:Bind ViewModel.RestartNormalCommand}" />
+                                <Button Content="Restart in Safe Mode" Command="{x:Bind ViewModel.RestartSafeModeCommand}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Content="Reset appearance" Command="{x:Bind ViewModel.ResetAppearanceCommand}" />
+                                <Button Content="Reset all configuration" Command="{x:Bind ViewModel.RestoreDefaultsCommand}" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- About -->
+                        <StackPanel x:Name="SectionAbout" Spacing="12">
+                            <TextBlock Text="About NotchFlow" Style="{StaticResource SubtitleTextBlockStyle}" />
+                            <TextBlock Text="{x:Bind ViewModel.Version}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <TextBlock TextWrapping="Wrap"
+                                       Text="Open source under the MIT license. Local-only, no account, no cloud telemetry. All settings and diagnostic logs stay in your local app-data folder." />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Content="Open data folder" Command="{x:Bind ViewModel.OpenDataFolderCommand}" />
+                                <Button Content="Delete local data" Command="{x:Bind ViewModel.DeleteLocalDataCommand}" />
+                            </StackPanel>
+                            <TextBlock Text="Updates (opt-in)" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,8,0,0" />
+                            <ToggleSwitch Header="Check GitHub for new versions" IsOn="{x:Bind ViewModel.CheckForUpdates, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Include pre-releases" IsOn="{x:Bind ViewModel.IncludePrereleases, Mode=TwoWay}" />
+                            <Button Content="Check now" Command="{x:Bind ViewModel.CheckNowCommand}" />
+                            <TextBlock Text="{x:Bind ViewModel.UpdateMessage, Mode=OneWay}" />
+                            <HyperlinkButton Content="Open release page" NavigateUri="{x:Bind ViewModel.UpdateLink, Mode=OneWay}" />
+                            <HyperlinkButton Content="Source code on GitHub" NavigateUri="https://github.com/LoganthP/NotchFlow" />
+                            <HyperlinkButton Content="Privacy policy" NavigateUri="https://github.com/LoganthP/NotchFlow/blob/main/docs/privacy.md" />
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <InfoBar Grid.Row="2" Margin="20,0,20,12" IsOpen="{x:Bind local:SettingsWindow.HasText(ViewModel.StatusMessage), Mode=OneWay}" Message="{x:Bind ViewModel.StatusMessage, Mode=OneWay}" Severity="Informational" IsClosable="True" />
+            </Grid>
+
+            <!-- Right region: desktop-simulation preview and the contextual property inspector. Collapses on narrow windows. -->
+            <Border x:Name="InspectorHost" Grid.Column="2" Width="372" Padding="0,0,16,16" />
+        </Grid>
+    </Grid>
+</Window>

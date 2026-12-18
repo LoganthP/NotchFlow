@@ -1,0 +1,1 @@
+{"schemaVersion":3,"modules":{"weather":{"enabled":true}},"widgets":{"weather":{"locations":"London | 51.51 | -0.13","days":3},"clock":{"use24Hour":true,"showSeconds":true,"zone":"UTC","style":"Gradient"}}}

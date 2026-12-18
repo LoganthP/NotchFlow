@@ -1,0 +1,33 @@
+## Build output
+bin/
+obj/
+artifacts/
+publish/
+*.user
+*.suo
+.vs/
+.idea/
+*.DotSettings.user
+
+## Test output
+TestResults/
+*.trx
+coverage*/
+
+## Packages
+*.nupkg
+packages/
+
+## Signing material must never be committed
+*.pfx
+*.p12
+*.snk
+
+## Website (when it exists)
+website/node_modules/
+website/.next/
+website/out/
+
+## OS
+Thumbs.db
+.DS_Store

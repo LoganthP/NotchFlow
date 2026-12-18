@@ -1,0 +1,180 @@
+name: Release
+
+# Push a tag like v1.2.0 (stable) or v1.3.0-beta.1 (prerelease) to publish a GitHub Release.
+# The "release" environment should be protected (required reviewers) in repository settings.
+
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to (re)build, e.g. v1.2.0"
+        required: true
+      include_arm64:
+        description: "Also build ARM64 (only after it has been tested on ARM64 hardware)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  CI: true
+
+jobs:
+  meta:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.v.outputs.tag }}
+      version: ${{ steps.v.outputs.version }}
+      prerelease: ${{ steps.v.outputs.prerelease }}
+      matrix: ${{ steps.v.outputs.matrix }}
+    steps:
+      - id: v
+        shell: bash
+        run: |
+          tag="${{ github.event.inputs.tag || github.ref_name }}"
+          version="${tag#v}"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "Tag '$tag' is not semantic version vX.Y.Z[-pre]" >&2; exit 1
+          fi
+          prerelease=false; [[ "$version" == *-* ]] && prerelease=true
+          if [[ "${{ github.event.inputs.include_arm64 }}" == "true" ]]; then
+            matrix='["x64","arm64"]'
+          else
+            matrix='["x64"]'
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "prerelease=$prerelease" >> "$GITHUB_OUTPUT"
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: meta
+    runs-on: windows-latest
+    environment: release
+    strategy:
+      matrix:
+        arch: ${{ fromJson(needs.meta.outputs.matrix) }}
+    env:
+      VERSION: ${{ needs.meta.outputs.version }}
+      RID: win-${{ matrix.arch }}
+      PLATFORM: ${{ matrix.arch == 'arm64' && 'ARM64' || 'x64' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.meta.outputs.tag }}
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Test
+        if: matrix.arch == 'x64'
+        run: |
+          dotnet test tests/NotchFlow.Core.Tests -c Release
+          dotnet test tests/NotchFlow.Motion.Tests -c Release
+          dotnet test tests/NotchFlow.Windows.Tests -c Release -p:Platform=x64
+
+      - name: Publish
+        run: >
+          dotnet publish src/NotchFlow.App/NotchFlow.App.csproj -c Release -r ${{ env.RID }}
+          -p:Platform=${{ env.PLATFORM }} -p:Version=${{ env.VERSION }} -o artifacts/publish/${{ env.RID }}
+
+      - name: Import signing certificate
+        id: cert
+        shell: pwsh
+        env:
+          CERT_BASE64: ${{ secrets.SIGNING_CERT_BASE64 }}
+          CERT_PASSWORD: ${{ secrets.SIGNING_CERT_PASSWORD }}
+        run: |
+          if ([string]::IsNullOrEmpty($env:CERT_BASE64)) {
+            "signed=false" >> $env:GITHUB_OUTPUT
+            Write-Warning "No signing certificate configured: this release will be UNSIGNED and must be labelled as such."
+            exit 0
+          }
+          $pfx = Join-Path $env:RUNNER_TEMP "signing.pfx"
+          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:CERT_BASE64))
+          "pfx=$pfx" >> $env:GITHUB_OUTPUT
+          "signed=true" >> $env:GITHUB_OUTPUT
+
+      - name: Sign application binaries
+        if: steps.cert.outputs.signed == 'true'
+        shell: pwsh
+        env:
+          CERT_PASSWORD: ${{ secrets.SIGNING_CERT_PASSWORD }}
+        run: ./scripts/sign.ps1 -Pfx "${{ steps.cert.outputs.pfx }}" -Password $env:CERT_PASSWORD -Path "artifacts/publish/${{ env.RID }}/NotchFlow*.exe","artifacts/publish/${{ env.RID }}/NotchFlow*.dll"
+
+      - name: Build installer
+        shell: pwsh
+        run: |
+          if (-not (Get-Command iscc -ErrorAction SilentlyContinue)) { choco install innosetup -y --no-progress }
+          $iscc = (Get-Command iscc -ErrorAction SilentlyContinue)?.Source
+          if (-not $iscc) { $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
+          & $iscc /DAppVersion=$env:VERSION /DArch=${{ matrix.arch }} /DSourceDir=..\artifacts\publish\$env:RID installer\NotchFlow.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Sign installer
+        if: steps.cert.outputs.signed == 'true'
+        shell: pwsh
+        env:
+          CERT_PASSWORD: ${{ secrets.SIGNING_CERT_PASSWORD }}
+        run: ./scripts/sign.ps1 -Pfx "${{ steps.cert.outputs.pfx }}" -Password $env:CERT_PASSWORD -Path "artifacts/installer/*.exe" -Verify
+
+      - name: Record signing status
+        shell: pwsh
+        run: '"${{ matrix.arch }}=${{ steps.cert.outputs.signed }}" | Out-File artifacts/installer/signing-${{ matrix.arch }}.txt'
+
+      - name: Remove certificate
+        if: always() && steps.cert.outputs.pfx != ''
+        shell: pwsh
+        run: Remove-Item "${{ steps.cert.outputs.pfx }}" -Force -ErrorAction SilentlyContinue
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-${{ matrix.arch }}
+          path: artifacts/installer/*
+
+  publish:
+    needs: [meta, build]
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.meta.outputs.tag }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: installer-*
+          path: dist
+          merge-multiple: true
+
+      - name: Checksums
+        working-directory: dist
+        run: sha256sum NotchFlow-*-setup-*.exe > SHA256SUMS.txt && cat SHA256SUMS.txt
+
+      - name: Release notes
+        shell: bash
+        run: |
+          version="${{ needs.meta.outputs.version }}"
+          # Section for this version from CHANGELOG.md (Keep a Changelog format), if present.
+          awk -v v="$version" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md > notes.md || true
+          if grep -q "=false" dist/signing-*.txt 2>/dev/null; then
+            printf '\n> **Unsigned build.** Windows SmartScreen may warn. Verify the SHA-256 checksum in SHA256SUMS.txt before installing.\n' >> notes.md
+          fi
+          printf '\n### Verify your download\n\n```powershell\nGet-FileHash .\\NotchFlow-%s-setup-x64.exe -Algorithm SHA256\n```\n\nCompare with SHA256SUMS.txt.\n' "$version" >> notes.md
+          rm -f dist/signing-*.txt
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          flags=""
+          [[ "${{ needs.meta.outputs.prerelease }}" == "true" ]] && flags="--prerelease"
+          gh release create "${{ needs.meta.outputs.tag }}" dist/* \
+            --title "NotchFlow ${{ needs.meta.outputs.version }}" \
+            --notes-file notes.md --generate-notes $flags

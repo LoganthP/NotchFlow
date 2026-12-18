@@ -1,0 +1,39 @@
+﻿2026-12-18 16:58:45.534 +05:30 [INF] NotchFlow.App: NotchFlow 0.1.0 starting (safeMode=False)
+2026-12-18 16:58:46.679 +05:30 [INF] NotchFlow.App: Module clock: Starting 
+2026-12-18 16:58:46.687 +05:30 [INF] NotchFlow.App: Module clock: Running 
+2026-12-18 16:58:46.687 +05:30 [INF] NotchFlow.App: Module weather: Starting 
+2026-12-18 16:58:46.688 +05:30 [INF] NotchFlow.App: Module weather: Running 
+2026-12-18 16:58:46.688 +05:30 [INF] NotchFlow.App: Module media: Starting 
+2026-12-18 16:58:46.691 +05:30 [INF] NotchFlow.App: Module media: Running 
+2026-12-18 16:58:46.692 +05:30 [INF] NotchFlow.App: Module volume: Starting 
+2026-12-18 16:58:46.693 +05:30 [INF] NotchFlow.App: Module volume: Running 
+2026-12-18 16:58:46.693 +05:30 [INF] NotchFlow.App: Module battery: Starting 
+2026-12-18 16:58:46.695 +05:30 [INF] NotchFlow.App: Module battery: Running 
+2026-12-18 16:58:46.695 +05:30 [INF] NotchFlow.App: Module timer: Starting 
+2026-12-18 16:58:46.696 +05:30 [INF] NotchFlow.App: Module timer: Running 
+2026-12-18 16:58:46.696 +05:30 [INF] NotchFlow.App: Module brightness: Starting 
+2026-12-18 16:58:46.767 +05:30 [INF] NotchFlow.App: Module brightness: Running 
+2026-12-18 16:58:46.767 +05:30 [INF] NotchFlow.App: Module system: Starting 
+2026-12-18 16:58:46.777 +05:30 [INF] NotchFlow.App: Module system: Running 
+2026-12-18 16:58:46.778 +05:30 [INF] NotchFlow.App: Module apps: Starting 
+2026-12-18 16:58:46.778 +05:30 [INF] NotchFlow.App: Module apps: Running 
+2026-12-18 16:58:46.778 +05:30 [INF] NotchFlow.App: Module docker: Starting 
+2026-12-18 16:58:46.780 +05:30 [INF] NotchFlow.App: Module docker: Running 
+2026-12-18 16:58:46.780 +05:30 [INF] NotchFlow.App: Module devservers: Starting 
+2026-12-18 16:58:46.781 +05:30 [INF] NotchFlow.App: Module devservers: Running 
+2026-12-18 16:58:46.781 +05:30 [INF] NotchFlow.App: Module git: Starting 
+2026-12-18 16:58:46.781 +05:30 [INF] NotchFlow.App: Module git: Running 
+2026-12-18 16:58:48.850 +05:30 [INF] NotchFlow.LiveData: Docker unavailable: Docker Engine is not running or not reachable at the configured endpoint.
+2026-12-18 16:59:18.721 +05:30 [INF] NotchFlow.App: Exiting (relaunch=False)
+2026-12-18 16:59:18.724 +05:30 [INF] NotchFlow.App: Module clock: Stopped 
+2026-12-18 16:59:18.725 +05:30 [INF] NotchFlow.App: Module weather: Stopped 
+2026-12-18 16:59:18.725 +05:30 [INF] NotchFlow.App: Module media: Stopped 
+2026-12-18 16:59:18.726 +05:30 [INF] NotchFlow.App: Module volume: Stopped 
+2026-12-18 16:59:18.726 +05:30 [INF] NotchFlow.App: Module battery: Stopped 
+2026-12-18 16:59:18.726 +05:30 [INF] NotchFlow.App: Module timer: Stopped 
+2026-12-18 16:59:18.726 +05:30 [INF] NotchFlow.App: Module brightness: Stopped 
+2026-12-18 16:59:18.726 +05:30 [INF] NotchFlow.App: Module system: Stopped 
+2026-12-18 16:59:18.726 +05:30 [INF] NotchFlow.App: Module apps: Stopped 
+2026-12-18 16:59:18.726 +05:30 [INF] NotchFlow.App: Module docker: Stopped 
+2026-12-18 16:59:18.727 +05:30 [INF] NotchFlow.App: Module devservers: Stopped 
+2026-12-18 16:59:18.727 +05:30 [INF] NotchFlow.App: Module git: Stopped 
